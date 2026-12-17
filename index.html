@@ -1,6 +1,4 @@
-from pathlib import Path
-
-html = r'''<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -31,6 +29,22 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);colo
 .academy-back{margin-bottom:18px;background:transparent;color:var(--aqua);border:1px solid var(--aqua);border-radius:20px;padding:9px 16px;cursor:pointer;font:inherit}
 @media(max-width:760px){.atlas-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.nav{justify-content:center}.brand{width:100%;text-align:center}.hero{padding:55px 15px}.navlinks{justify-content:center}.navlinks button{font-size:.82rem;padding:7px 9px}}
+
+/* Test de escuadrón Guerner */
+.squad-quiz-launch{margin-top:18px;text-align:center;padding:22px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(145deg,#202d49,#151e35)}
+.squad-quiz-launch h4{color:var(--gold);font-size:1.25rem;margin:0 0 8px}
+.squad-quiz-panel{display:none;margin-top:18px;padding:clamp(16px,4vw,28px);background:var(--panel);border:1px solid var(--gold);border-radius:18px}
+.squad-quiz-panel.open{display:block}
+.squad-quiz-panel .question{font-size:1.2rem}
+.squad-answer{display:block;width:100%;text-align:left;background:#202d49;color:var(--cream);border:1px solid #405071;padding:13px 15px;border-radius:12px;cursor:pointer;font:inherit}
+.squad-answer:hover,.squad-answer.selected{border-color:var(--aqua);background:#263b53}
+.squad-answer strong{color:var(--gold);margin-right:8px}
+.squad-result{margin-top:18px;padding:20px;background:#202d49;border:1px solid var(--gold);border-radius:15px}
+.squad-result h4{font-size:1.55rem;color:var(--gold);margin:0 0 8px}
+.squad-meter{height:9px;background:#354362;border-radius:8px;margin:6px 0 13px;overflow:hidden}
+.squad-meter span{display:block;height:100%;background:var(--aqua)}
+.squad-result-note{color:var(--muted);font-size:.92rem}
+
 </style>
 </head>
 <body>
@@ -167,6 +181,28 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);colo
 </details>
 </div>
 
+
+<div class="academy-section" id="squad-personality-test">
+  <h3>🧭 Test de personalidad: descubre tu escuadrón</h3>
+  <p class="intro">Responde a 15 preguntas sobre tu personalidad, tus estudios y cómo actuarías en distintas situaciones de la Academia. Al terminar conocerás tu afinidad principal y secundaria.</p>
+  <div class="squad-quiz-launch">
+    <h4>Prueba de asignación de escuadrón</h4>
+    <p>Alpha · Delta · Omega</p>
+    <button class="action" type="button" onclick="startSquadQuiz()">Comenzar el test</button>
+  </div>
+  <div id="squadQuizPanel" class="squad-quiz-panel" aria-live="polite">
+    <div class="small" id="squadCounter">Pregunta 1 de 15</div>
+    <div class="progress"><span id="squadProgress"></span></div>
+    <div id="squadQuestion"></div>
+    <div class="quiz-actions">
+      <button class="secondary" id="squadBack" type="button" onclick="squadPrevious()">Anterior</button>
+      <button class="action" id="squadNext" type="button" onclick="squadNext()">Siguiente</button>
+    </div>
+    <div id="squadResult"></div>
+  </div>
+  <p class="notice">Este test ofrece una orientación de personalidad. La asignación oficial de los estudiantes de Guerner corresponde al comité de profesores y a la dirección.</p>
+</div>
+
 <div class="academy-section">
 <h3>🌿 Instalaciones comunes</h3>
 <div class="grid">
@@ -280,6 +316,170 @@ function resetQuiz(){
   renderQuestion();
 }
 
+
+// Test de personalidad de escuadrón de la Academia Guerner
+const squadQuestions = [
+ {q:"Durante una actividad en equipo, nadie sabe cómo empezar. ¿Qué haces?",a:[
+  ["Tomo la iniciativa y organizo al grupo.",[3,0,1]],
+  ["Empiezo a trabajar y busco cómo superar el desafío.",[0,3,1]],
+  ["Analizo la situación antes de decidir.",[0,1,3]],
+  ["Escucho las ideas de todos y busco un acuerdo.",[2,0,2]]
+ ]},
+ {q:"¿Qué característica valoras más en ti mismo?",a:[
+  ["Mi capacidad para tomar decisiones.",[3,0,1]],
+  ["Mi valentía ante las dificultades.",[0,3,1]],
+  ["Mi capacidad para encontrar soluciones.",[0,1,3]],
+  ["Mi habilidad para comprender a los demás.",[2,0,2]]
+ ]},
+ {q:"Cuando alguien cuestiona una decisión tuya, ¿cómo reaccionas?",a:[
+  ["Explico mis motivos e intento convencerlo.",[3,0,1]],
+  ["Demuestro con mis acciones que puedo hacerlo.",[0,3,1]],
+  ["Escucho sus argumentos y reconsidero mi decisión.",[1,0,3]],
+  ["Intento encontrar una solución que nos convenza a ambos.",[2,0,2]]
+ ]},
+ {q:"¿Qué situación te resulta más satisfactoria?",a:[
+  ["Conseguir que un grupo alcance una meta.",[3,0,1]],
+  ["Superar algo que parecía imposible.",[0,3,1]],
+  ["Resolver un problema especialmente complicado.",[0,1,3]],
+  ["Conseguir que todos trabajen bien juntos.",[2,0,2]]
+ ]},
+ {q:"Tienes un examen importante dentro de tres días. ¿Cómo te preparas?",a:[
+  ["Organizo un calendario y distribuyo el trabajo.",[3,0,1]],
+  ["Practico todo lo posible para dominar el contenido.",[0,3,1]],
+  ["Identifico los temas más difíciles y estudio sus conexiones.",[0,1,3]],
+  ["Organizo sesiones de estudio con compañeros.",[2,0,2]]
+ ]},
+ {q:"En una clase, el profesor plantea un problema que nadie consigue resolver. ¿Qué haces?",a:[
+  ["Propongo una respuesta y explico cómo he llegado a ella.",[3,0,1]],
+  ["Pruebo diferentes soluciones hasta encontrar una.",[0,3,1]],
+  ["Examino los detalles y busco una explicación lógica.",[0,1,3]],
+  ["Comparo ideas con mis compañeros para resolverlo juntos.",[2,0,2]]
+ ]},
+ {q:"Tu escuadra recibe una calificación baja en un trabajo. ¿Cuál es tu reacción?",a:[
+  ["Reviso cómo nos organizamos y qué podemos mejorar.",[3,0,1]],
+  ["Me esfuerzo más para conseguir un resultado mejor la próxima vez.",[0,3,1]],
+  ["Analizo los errores concretos antes de volver a intentarlo.",[0,1,3]],
+  ["Hablo con mis compañeros para descubrir qué ha fallado.",[2,0,2]]
+ ]},
+ {q:"¿Qué clase te despierta más curiosidad?",a:[
+  ["Estrategia.",[3,0,2]],
+  ["Entrenamiento con armas.",[0,3,1]],
+  ["Tecnología.",[1,0,3]],
+  ["Naturaleza de Dayiguo.",[1,2,2]]
+ ]},
+ {q:"Durante una simulación con el cristal astrálico, tu escuadra empieza a tener problemas. ¿Qué haces?",a:[
+  ["Intento coordinar al equipo para recuperar el control.",[3,0,1]],
+  ["Me concentro en superar el desafío que tenemos delante.",[0,3,1]],
+  ["Busco patrones y analizo qué está provocando los problemas.",[0,1,3]],
+  ["Compruebo cómo están mis compañeros y reorganizamos el trabajo.",[2,0,2]]
+ ]},
+ {q:"Un compañero de tu escuadra no está cumpliendo con su parte del trabajo. ¿Qué haces?",a:[
+  ["Hablo con él y le recuerdo su responsabilidad.",[3,0,1]],
+  ["Me encargo de avanzar lo necesario para que no fallemos.",[0,3,1]],
+  ["Intento averiguar por qué no está cumpliendo.",[0,1,3]],
+  ["Le pregunto si necesita ayuda y buscamos una solución.",[2,0,2]]
+ ]},
+ {q:"Durante una competición en el Palacio de Deportes, tu equipo va perdiendo. ¿Cómo reaccionas?",a:[
+  ["Animo al equipo y propongo cambiar nuestra organización.",[3,0,1]],
+  ["Mantengo el esfuerzo hasta el último momento.",[0,3,1]],
+  ["Observo al equipo contrario para detectar oportunidades.",[0,1,3]],
+  ["Intento mantener la confianza y la coordinación del grupo.",[2,0,2]]
+ ]},
+ {q:"Descubres que existe un error en una estrategia preparada por tus profesores. ¿Qué haces?",a:[
+  ["Comunico el problema y propongo una alternativa.",[3,0,1]],
+  ["Busco una forma de evitar que el error nos perjudique.",[0,3,1]],
+  ["Investigo el origen del error antes de intervenir.",[0,1,3]],
+  ["Consulto a otros compañeros para contrastar mi descubrimiento.",[2,0,2]]
+ ]},
+ {q:"Tu escuadra tiene que tomar una decisión importante, pero sus integrantes están divididos. ¿Qué haces?",a:[
+  ["Intento conducir la conversación hacia una decisión.",[3,0,1]],
+  ["Defiendo la opción que considero más conveniente.",[0,3,1]],
+  ["Comparo las ventajas y desventajas de cada posibilidad.",[0,1,3]],
+  ["Busco una alternativa que combine varias propuestas.",[2,0,2]]
+ ]},
+ {q:"Durante una actividad, un compañero comete un error que podría perjudicar a toda la escuadra. ¿Qué haces?",a:[
+  ["Intervengo para reorganizar la situación.",[3,0,1]],
+  ["Actúo con rapidez para intentar solucionar el problema.",[0,3,1]],
+  ["Analizo las consecuencias antes de decidir qué hacer.",[0,1,3]],
+  ["Ayudo al compañero y colaboro con el resto para solucionarlo.",[2,0,2]]
+ ]},
+ {q:"Al terminar tu etapa en la Academia, ¿qué te gustaría que recordasen de ti?",a:[
+  ["Que fui alguien capaz de guiar a los demás.",[3,0,1]],
+  ["Que nunca abandoné ante las dificultades.",[0,3,1]],
+  ["Que siempre encontraba una solución cuando parecía no haberla.",[0,1,3]],
+  ["Que hice que las personas de mi alrededor fueran mejores juntas.",[2,0,2]]
+ ]}
+];
+let squadIndex=0;
+let squadAnswers=Array(squadQuestions.length).fill(null);
+
+function startSquadQuiz(){
+ const panel=document.getElementById('squadQuizPanel');
+ panel.classList.add('open');
+ squadIndex=0;
+ squadAnswers=Array(squadQuestions.length).fill(null);
+ document.getElementById('squadResult').innerHTML='';
+ document.getElementById('squadBack').style.display='';
+ document.getElementById('squadNext').style.display='';
+ renderSquadQuestion();
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderSquadQuestion(){
+ const q=squadQuestions[squadIndex];
+ document.getElementById('squadCounter').textContent=`Pregunta ${squadIndex+1} de ${squadQuestions.length}`;
+ document.getElementById('squadProgress').style.width=`${(squadIndex+1)/squadQuestions.length*100}%`;
+ document.getElementById('squadQuestion').innerHTML=
+  `<div class="question">${q.q}</div><div class="answers">${q.a.map((answer,i)=>
+   `<button type="button" class="squad-answer ${squadAnswers[squadIndex]===i?'selected':''}" onclick="chooseSquadAnswer(${i})"><strong>${String.fromCharCode(65+i)}.</strong>${answer[0]}</button>`
+  ).join('')}</div>`;
+ document.getElementById('squadBack').style.visibility=squadIndex===0?'hidden':'visible';
+ document.getElementById('squadNext').textContent=squadIndex===squadQuestions.length-1?'Ver resultado':'Siguiente';
+ document.getElementById('squadResult').innerHTML='';
+}
+function chooseSquadAnswer(i){squadAnswers[squadIndex]=i;renderSquadQuestion()}
+function squadPrevious(){if(squadIndex>0){squadIndex--;renderSquadQuestion()}}
+function squadNext(){
+ if(squadAnswers[squadIndex]===null){alert('Elige una respuesta para continuar.');return}
+ if(squadIndex<squadQuestions.length-1){squadIndex++;renderSquadQuestion()}
+ else showSquadResult();
+}
+function showSquadResult(){
+ const scores={Alpha:0,Delta:0,Omega:0};
+ squadAnswers.forEach((answer,index)=>{
+  const points=squadQuestions[index].a[answer][1];
+  scores.Alpha+=points[0];scores.Delta+=points[1];scores.Omega+=points[2];
+ });
+ const ranking=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+ const total=Object.values(scores).reduce((sum,value)=>sum+value,0);
+ const descriptions={
+  Alpha:"Tu perfil destaca por la iniciativa, la responsabilidad y la capacidad de orientar a un equipo.",
+  Delta:"Tu perfil destaca por la determinación, la constancia y la disposición para afrontar desafíos.",
+  Omega:"Tu perfil combina visión estratégica, adaptación y capacidad para coordinar y actuar."
+ };
+ const primary=ranking[0],secondary=ranking[1],third=ranking[2];
+ document.getElementById('squadQuestion').innerHTML='';
+ document.getElementById('squadBack').style.display='none';
+ document.getElementById('squadNext').style.display='none';
+ document.getElementById('squadCounter').textContent='Tu expediente de afinidad';
+ document.getElementById('squadProgress').style.width='100%';
+ document.getElementById('squadResult').innerHTML=`
+  <div class="squad-result">
+   <div class="small">Escuadrón principal</div>
+   <h4>${primary[0]}</h4>
+   <p>${descriptions[primary[0]]}</p>
+   <p><b>Afinidad secundaria:</b> ${secondary[0]}</p>
+   <p class="squad-result-note">Tu resultado refleja una combinación de tendencias, no una personalidad cerrada.</p>
+   <h4 style="font-size:1.15rem;margin-top:20px">Distribución de afinidades</h4>
+   ${ranking.map(([name,value])=>{
+    const percent=Math.round(value/total*100);
+    return `<div class="small">${name} · ${percent}%</div><div class="squad-meter"><span style="width:${percent}%"></span></div>`;
+   }).join('')}
+   <p class="squad-result-note">Tendencia menos marcada: ${third[0]}.</p>
+   <button class="action" type="button" onclick="startSquadQuiz()">Repetir test</button>
+  </div>`;
+}
+
+
 const atlasData={
 vigaloc:{title:"Vigaloc",race:"Continente de los Astrálicos",desc:"Territorio asociado a los Astrálicos, seres alados vinculados a la mente y las emociones.",details:"Sus clanes son Celestes, Alba y Ocaso. En esta primera versión del atlas todavía no se han definido ciudades o regiones concretas."},
 acligu:{title:"Acligu",race:"Continente de los Hidralis",desc:"Un continente acuático con una clara separación entre la superficie y el mundo submarino.",details:"<ul class='region-list'><li><b>Cresta:</b> es el único clan que vive en la superficie.</li><li><b>Corriente:</b> habita bajo el agua.</li><li><b>Fosa:</b> habita bajo el agua, en las profundidades.</li></ul>"},
@@ -298,8 +498,3 @@ renderQuestion();
 </script>
 </body>
 </html>
-'''
-
-path = Path("/mnt/data/index_dayiguo_actualizado.html")
-path.write_text(html, encoding="utf-8")
-print(f"Archivo creado: {path.name} ({path.stat().st_size:,} bytes)")
