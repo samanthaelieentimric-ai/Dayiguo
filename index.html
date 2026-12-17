@@ -45,15 +45,48 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);colo
 .squad-meter span{display:block;height:100%;background:var(--aqua)}
 .squad-result-note{color:var(--muted);font-size:.92rem}
 
+
+/* Portal renovado y expediente personal */
+:root{--bg:#080d1b;--panel:#111b31;--panel2:#1a2945;--gold:#e8c77d;--aqua:#8bd8d0;--cream:#f6f0e2;--muted:#bac5d9;--line:#465477}
+body{background:radial-gradient(ellipse at 50% -18%,#34466f 0,#121d35 40%,#080d1b 82%);}
+header{background:rgba(7,12,26,.94);border-bottom:1px solid #6c5a36}
+.brand{font-size:1.2rem;letter-spacing:.16em;text-shadow:0 0 18px #e8c77d55}
+.hero{border-color:#9c8450;background:linear-gradient(135deg,rgba(26,42,70,.96),rgba(9,16,31,.96)),radial-gradient(circle at 50% 0,#a78b4b55,transparent 65%);min-height:390px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero:before,.academy-hero:before{content:'✧';position:absolute;top:18px;left:24px;color:#e8c77d88;font-size:2rem}.hero:after{content:'✧';position:absolute;bottom:15px;right:25px;color:#e8c77d88;font-size:2rem}
+.hero h1{letter-spacing:.08em;text-transform:uppercase}.eyebrow{color:#9ce3dc}
+.card,.quizbox,.map-panel{box-shadow:0 16px 38px #0004}
+.profile-wrap{max-width:850px;margin:auto}
+.profile-card{position:relative;overflow:hidden;padding:clamp(22px,5vw,42px);border:1px solid #b99b5d;border-radius:22px;background:radial-gradient(circle at 90% 8%,#647b9b33,transparent 30%),linear-gradient(145deg,#1d2c49,#0d172b 75%);box-shadow:0 22px 55px #0006}
+.profile-card:after{content:'✦';position:absolute;right:22px;top:8px;color:#e8c77d55;font-size:5rem;pointer-events:none}
+.profile-kicker{font: .72rem Arial,sans-serif;letter-spacing:.22em;color:var(--aqua);text-transform:uppercase}
+.profile-name{font-size:clamp(2rem,6vw,3.3rem);line-height:1.12;color:var(--gold);margin:12px 0 6px}
+.profile-subtitle{color:var(--muted);margin:0 0 22px}
+.profile-emblems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.profile-emblem{padding:18px;border:1px solid #58698a;border-radius:15px;background:#ffffff08}
+.profile-emblem .symbol{font-size:2.1rem;margin:0 0 5px}
+.profile-emblem h3{margin:0;color:var(--gold)}
+.profile-emblem p{margin:4px 0 0;color:var(--muted)}
+.profile-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.profile-meta div{padding:12px;border-top:1px solid #58698a;color:var(--muted)}
+.profile-meta strong{display:block;color:var(--cream);font-size:.92rem}
+.profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;justify-content:center}
+.profile-empty{text-align:center;padding:35px 20px;border:1px dashed #68799b;border-radius:18px;background:#ffffff08}
+.profile-empty h3{color:var(--gold)}
+.profile-progress{display:grid;gap:10px;margin-top:18px}
+.profile-progress div{padding:12px;border-radius:12px;background:#202d49;color:var(--muted)}
+.profile-progress strong{color:var(--cream)}
+@media(max-width:520px){.profile-emblems,.profile-meta{grid-template-columns:1fr}.profile-card:after{font-size:3.5rem}}
+@media print{body{background:white!important;color:#111!important}header,footer,.profile-actions,.profile-intro,.navlinks{display:none!important}main{padding:0!important}.page{display:none!important}#perfil.page.active{display:block!important}.profile-card{background:white!important;color:#111!important;box-shadow:none!important;border:2px solid #9a7a3d!important}.profile-name,.profile-emblem h3{color:#76551b!important}.profile-subtitle,.profile-emblem p,.profile-meta div{color:#333!important}.profile-meta strong{color:#111!important}.profile-emblem{border-color:#aaa!important;background:#faf7ef!important}}
+
 </style>
 </head>
 <body>
 <header><div class="nav"><div class="brand">✧ DAYIGUO ✧</div><nav class="navlinks" aria-label="Navegación">
-<button class="active" data-page="inicio">Inicio</button><button data-page="razas">Razas</button><button data-page="test">Test</button><button data-page="continentes">Continentes</button><button data-page="atlas">Atlas</button><button data-page="awerbyt">Awerbyt</button><button data-page="archivo">Archivo</button>
+<button class="active" data-page="inicio">Inicio</button><button data-page="razas">Razas</button><button data-page="test">Test de raza</button><button data-page="perfil">Mi perfil</button><button data-page="continentes">Continentes</button><button data-page="atlas">Atlas</button><button data-page="awerbyt">Awerbyt</button><button data-page="archivo">Archivo</button>
 </nav></div></header>
 <main>
 <div id="inicio" class="page active">
-<div class="hero"><div class="ornament">✦ ✧ ✦</div><div class="eyebrow">Un mundo · Cuatro razas · Doce clanes</div><h1>Dayiguo</h1><p>Un universo de pueblos extraordinarios, continentes lejanos y una ciudad donde las diferencias encuentran un lugar común.</p><button class="cta" onclick="showPage('test')">Descubre tu raza</button><div class="ornament" style="margin-top:25px">❧ ❖ ❧</div></div>
+<div class="hero"><div class="ornament">✦ ✧ ✦</div><div class="eyebrow">Portal oficial · Un mundo · Cuatro razas · Doce clanes</div><h1>Dayiguo</h1><p>Tu historia comienza aquí. Explora sus territorios, descubre tu identidad y encuentra tu lugar entre las razas y los escuadrones de este mundo.</p><button class="cta" onclick="showPage('test')">Descubre tu raza</button><button class="secondary" style="margin-top:12px" onclick="showPage('perfil')">Consultar mi expediente</button><div class="ornament" style="margin-top:25px">❧ ❖ ❧</div></div>
 <section><div class="section-title"><h2>Bienvenid@ a Dayiguo</h2><p>Explora sus territorios y descubre dónde encajarías.</p></div><div class="grid">
 <article class="card"><div class="symbol">✧</div><h3>Cuatro razas</h3><p>Astrálicos, Hidralis, Humanos y Selfos: cuatro formas distintas de habitar el mundo.</p></article>
 <article class="card"><div class="symbol">⌘</div><h3>Doce clanes</h3><p>Cada raza reúne tres clanes con tradiciones, territorios y talentos propios.</p></article>
@@ -74,6 +107,15 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);colo
 </div></section></div>
 
 <div id="test" class="page"><section><div class="section-title"><h2>¿Qué raza de Dayiguo serías?</h2><p>Responde con sinceridad y descubre tu afinidad.</p></div><div class="quizbox"><div class="small" id="counter">Pregunta 1 de 7</div><div class="progress"><span id="progress"></span></div><div id="quiz"></div><div class="quiz-actions"><button class="secondary" id="back" onclick="previousQuestion()">Anterior</button><button class="action" id="next" onclick="nextQuestion()">Siguiente</button></div><div id="result" aria-live="polite"></div><div class="notice">Este test es recreativo y orientativo: ¡tu imaginación también forma parte de Dayiguo!</div></div></section></div>
+
+
+<div id="perfil" class="page"><section class="profile-wrap">
+<div class="section-title"><h2>Tu expediente de Dayiguo</h2><p>Tu identidad, reunida en un solo lugar.</p></div>
+<p class="intro profile-intro">Completa el test de raza y el test de escuadrón para generar tu perfil. Se guardará en este navegador y podrás descargarlo cuando quieras.</p>
+<div id="profileContent"><div class="profile-empty"><div class="symbol">✧</div><h3>Tu expediente aún no está completo</h3><p class="intro">Primero descubre tu raza y clan. Después realiza el test de personalidad de la Academia Guerner.</p><div class="profile-actions"><button class="action" onclick="showPage('test')">Hacer test de raza</button><button class="secondary" onclick="showPage('academia');setTimeout(()=>document.getElementById('squad-personality-test').scrollIntoView({behavior:'smooth'}),150)">Hacer test de escuadrón</button></div><div class="profile-progress"><div><strong>1 · Identidad racial</strong><br>Raza y clan</div><div><strong>2 · Academia Guerner</strong><br>Escuadrón principal y afinidades</div></div></div></div>
+<div class="profile-actions" id="profileActions" style="display:none"><button class="action" onclick="downloadProfilePNG()">Descargar perfil como imagen</button><button class="secondary" onclick="printProfilePDF()">Guardar como PDF</button><button class="secondary" onclick="clearProfile()">Borrar perfil de este navegador</button></div>
+<p class="notice">El perfil se guarda únicamente en el navegador de este dispositivo. La descarga te permite conservar una copia aparte.</p>
+</section></div>
 
 <div id="continentes" class="page"><section><div class="section-title"><h2>Los cuatro continentes</h2><p>Cuatro grandes territorios, cada uno asociado a una raza.</p></div><div class="grid">
 <article class="card"><h3>Vigaloc</h3><p>Continente de los Astrálicos.</p></article><article class="card"><h3>Acligu</h3><p>Continente de los Hidralis.</p></article><article class="card"><h3>Hucame</h3><p>Continente de los Humanos.</p></article><article class="card"><h3>Aethelgard</h3><p>Continente de los Selfos.</p></article>
@@ -258,6 +300,44 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);colo
 <footer>✦ Portal oficial de Dayiguo ✦<br><span>Un mundo imaginario compartido por sus cuatro razas.</span></footer>
 
 <script>
+
+const PROFILE_STORAGE_KEY='dayiguo_student_profile_v1';
+let dayiguoProfile={race:null,squad:null,updatedAt:null};
+try{const saved=localStorage.getItem(PROFILE_STORAGE_KEY);if(saved)dayiguoProfile=Object.assign(dayiguoProfile,JSON.parse(saved));}catch(e){console.warn('No se pudo leer el perfil guardado.',e)}
+function persistProfile(){dayiguoProfile.updatedAt=new Date().toLocaleDateString('es-ES');try{localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(dayiguoProfile));}catch(e){console.warn('No se pudo guardar el perfil.',e)}renderProfile();}
+function renderProfile(){
+ const host=document.getElementById('profileContent');if(!host)return;
+ const actions=document.getElementById('profileActions');
+ const race=dayiguoProfile.race,squad=dayiguoProfile.squad;
+ if(!race||!squad){actions.style.display='none';host.innerHTML=`<div class="profile-empty"><div class="symbol">✧</div><h3>Tu expediente está en construcción</h3><p class="intro">${race?'Ya conocemos tu identidad racial. Solo falta el test de escuadrón.':squad?'Ya conocemos tu afinidad de escuadrón. Solo falta descubrir tu raza y clan.':'Completa los dos tests para crear tu expediente personal.'}</p><div class="profile-progress"><div><strong>1 · Identidad racial:</strong> ${race?race.race+' · '+race.clan:'Pendiente'}</div><div><strong>2 · Escuadrón Guerner:</strong> ${squad?squad.primary:'Pendiente'}</div></div><div class="profile-actions"><button class="action" onclick="showPage('test')">${race?'Revisar test de raza':'Hacer test de raza'}</button><button class="secondary" onclick="showPage('academia');setTimeout(()=>document.getElementById('squad-personality-test').scrollIntoView({behavior:'smooth'}),150)">${squad?'Revisar test de escuadrón':'Hacer test de escuadrón'}</button></div></div>`;return;}
+ actions.style.display='flex';
+ const raceSymbols={Astrálicos:'☼',Hidralis:'≈',Humanos:'⚒',Selfos:'❋'};
+ const squadSymbols={Alpha:'α',Delta:'δ',Omega:'Ω'};
+ host.innerHTML=`<article class="profile-card" id="studentProfileCard"><div class="profile-kicker">Registro de identidad · Portal oficial de Dayiguo</div><h3 class="profile-name">Expediente personal</h3><p class="profile-subtitle">Tu lugar en Dayiguo ha sido descubierto.</p><div class="ornament">✦ ❖ ✦</div><div class="profile-emblems"><div class="profile-emblem"><div class="symbol">${raceSymbols[race.race]||'✧'}</div><div class="profile-kicker">Raza y clan</div><h3>${race.race}</h3><p>${race.clan}</p></div><div class="profile-emblem"><div class="symbol">${squadSymbols[squad.primary]||'✧'}</div><div class="profile-kicker">Academia Guerner</div><h3>Escuadrón ${squad.primary}</h3><p>Afinidad secundaria: ${squad.secondary}</p></div></div><div class="profile-kicker">Distribución de afinidades · Escuadrones</div>${squad.percentages.map(x=>`<div class="small" style="margin-top:10px">${x.name} · ${x.value}%</div><div class="squad-meter"><span style="width:${x.value}%"></span></div>`).join('')}<div class="profile-meta"><div><strong>Identidad racial</strong>${race.description}</div><div><strong>Perfil Guerner</strong>${squad.description}</div><div><strong>Tendencia menos marcada</strong>${squad.least}</div><div><strong>Expediente actualizado</strong>${dayiguoProfile.updatedAt||'Hoy'}</div></div><p class="notice">Expediente recreativo y personal. La asignación oficial en la Academia Guerner corresponde al comité de profesores y a la dirección.</p></article>`;
+}
+function downloadProfilePNG(){
+ const race=dayiguoProfile.race,squad=dayiguoProfile.squad;if(!race||!squad)return;
+ const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1500;const c=canvas.getContext('2d');
+ const grad=c.createLinearGradient(0,0,1200,1500);grad.addColorStop(0,'#1d2c49');grad.addColorStop(1,'#08101f');c.fillStyle=grad;c.fillRect(0,0,1200,1500);
+ c.strokeStyle='#e8c77d';c.lineWidth=5;c.strokeRect(35,35,1130,1430);c.strokeStyle='#7b8aa8';c.lineWidth=2;c.strokeRect(55,55,1090,1390);
+ c.textAlign='center';c.fillStyle='#8bd8d0';c.font='28px Arial';c.fillText('PORTAL OFICIAL DE DAYIGUO',600,135);
+ c.fillStyle='#e8c77d';c.font='bold 66px Georgia';c.fillText('EXPEDIENTE PERSONAL',600,245);
+ c.fillStyle='#f6f0e2';c.font='30px Georgia';c.fillText('Tu identidad en Dayiguo',600,305);
+ c.strokeStyle='#e8c77d';c.beginPath();c.moveTo(180,360);c.lineTo(1020,360);c.stroke();
+ c.fillStyle='#8bd8d0';c.font='24px Arial';c.fillText('RAZA Y CLAN',600,445);
+ c.fillStyle='#e8c77d';c.font='bold 62px Georgia';c.fillText(race.race,600,535);
+ c.fillStyle='#f6f0e2';c.font='38px Georgia';c.fillText(race.clan,600,595);
+ c.fillStyle='#8bd8d0';c.font='24px Arial';c.fillText('ACADEMIA GUERNER · ESCUADRÓN',600,720);
+ c.fillStyle='#e8c77d';c.font='bold 64px Georgia';c.fillText(squad.primary,600,815);
+ c.fillStyle='#f6f0e2';c.font='30px Georgia';c.fillText('Afinidad secundaria: '+squad.secondary,600,875);
+ c.fillStyle='#8bd8d0';c.font='24px Arial';c.fillText('DISTRIBUCIÓN DE AFINIDADES',600,990);
+ squad.percentages.forEach((x,i)=>{const y=1050+i*105;c.textAlign='left';c.fillStyle='#f6f0e2';c.font='26px Arial';c.fillText(x.name,180,y);c.textAlign='right';c.fillText(x.value+'%',1020,y);c.fillStyle='#344362';c.fillRect(180,y+18,840,18);c.fillStyle='#8bd8d0';c.fillRect(180,y+18,840*x.value/100,18)});
+ c.textAlign='center';c.fillStyle='#bac5d9';c.font='20px Arial';c.fillText('Expediente personal · '+(dayiguoProfile.updatedAt||''),600,1410);
+ const a=document.createElement('a');a.download='Mi-perfil-Dayiguo.png';a.href=canvas.toDataURL('image/png');a.click();
+}
+function printProfilePDF(){if(!dayiguoProfile.race||!dayiguoProfile.squad)return;showPage('perfil');setTimeout(()=>window.print(),100)}
+function clearProfile(){if(!confirm('¿Quieres borrar el perfil guardado en este navegador?'))return;dayiguoProfile={race:null,squad:null,updatedAt:null};try{localStorage.removeItem(PROFILE_STORAGE_KEY)}catch(e){}renderProfile();}
+
 const questions=[
 {q:"Llegas por primera vez a una ciudad desconocida de Dayiguo. ¿Qué haces?",a:[["Me pierdo entre sus bosques y paisajes naturales.","Selfos"],["Busco los lugares más altos para contemplarlo todo.","Astrálicos"],["Exploro sus canales, ríos o costas.","Hidralis"],["Conozco a sus habitantes y descubro cómo funciona la ciudad.","Humanos"]]},
 {q:"Tu grupo tiene que resolver un problema inesperado. ¿Qué papel adoptas?",a:[["Intento comprender cómo se sienten todos.","Astrálicos"],["Busco una solución práctica y me pongo manos a la obra.","Humanos"],["Me adapto al cambio y encuentro una ruta alternativa.","Hidralis"],["Pienso en cómo ayudar al entorno y al grupo.","Selfos"]]},
@@ -307,7 +387,8 @@ function showResult(){
   document.getElementById('next').style.display='none';
   document.getElementById('counter').textContent='Tu resultado';
   document.getElementById('progress').style.width='100%';
-  document.getElementById('result').innerHTML=`<div class="result"><div class="small">Tu raza es</div><h3>${race} — ${clan}</h3><p>${descriptions[race]}</p><p><em>${clanHints[race][clanIndex]}</em></p><h4>Tu afinidad</h4>${Object.entries(scores).map(([k,v])=>`<div class="small">${k} · ${Math.round(v/7*100)}%</div><div class="bar"><span style="width:${v/7*100}%"></span></div>`).join('')}<button class="action" onclick="resetQuiz()">Repetir test</button></div>`;
+  dayiguoProfile.race={race,clan,description:descriptions[race],hint:clanHints[race][clanIndex],percentages:Object.entries(scores).map(([name,value])=>({name,value:Math.round(value/7*100)}))};persistProfile();
+  document.getElementById('result').innerHTML=`<div class="result"><div class="small">Tu raza es</div><h3>${race} — ${clan}</h3><p>${descriptions[race]}</p><p><em>${clanHints[race][clanIndex]}</em></p><h4>Tu afinidad</h4>${Object.entries(scores).map(([k,v])=>`<div class="small">${k} · ${Math.round(v/7*100)}%</div><div class="bar"><span style="width:${v/7*100}%"></span></div>`).join('')}<button class="action" onclick="showPage('perfil')">Ver mi expediente</button> <button class="secondary" onclick="resetQuiz()">Repetir test</button></div>`;
 }
 function resetQuiz(){
   current=0;answers=Array(questions.length).fill(null);
@@ -457,6 +538,7 @@ function showSquadResult(){
   Omega:"Tu perfil combina visión estratégica, adaptación y capacidad para coordinar y actuar."
  };
  const primary=ranking[0],secondary=ranking[1],third=ranking[2];
+ dayiguoProfile.squad={primary:primary[0],secondary:secondary[0],least:third[0],description:descriptions[primary[0]],percentages:ranking.map(([name,value])=>({name,value:Math.round(value/total*100)}))};persistProfile();
  document.getElementById('squadQuestion').innerHTML='';
  document.getElementById('squadBack').style.display='none';
  document.getElementById('squadNext').style.display='none';
@@ -475,7 +557,7 @@ function showSquadResult(){
     return `<div class="small">${name} · ${percent}%</div><div class="squad-meter"><span style="width:${percent}%"></span></div>`;
    }).join('')}
    <p class="squad-result-note">Tendencia menos marcada: ${third[0]}.</p>
-   <button class="action" type="button" onclick="startSquadQuiz()">Repetir test</button>
+   <button class="action" type="button" onclick="showPage('perfil')">Ver mi expediente</button> <button class="secondary" type="button" onclick="startSquadQuiz()">Repetir test</button>
   </div>`;
 }
 
@@ -495,6 +577,7 @@ function showAtlas(key){
 }
 function mapKey(event,key){if(event.key==='Enter'||event.key===' '){event.preventDefault();showAtlas(key)}}
 renderQuestion();
+renderProfile();
 </script>
 </body>
 </html>
