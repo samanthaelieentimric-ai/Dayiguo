@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10172c">
-<meta name="description" content="Portal oficial de Dayiguo: descubre sus razas, clanes, continentes y la ciudad de Awerbyt.">
+<meta name="description" content="Portal oficial de Dayiguo: descubre sus razas, clanes, continentes, Awerbyt y las crónicas del libro.">
 <title>Portal oficial de Dayiguo</title>
 <style>
 :root{--bg:#0b1020;--panel:#151e35;--panel2:#1d2945;--gold:#e7c77b;--cream:#f4eedf;--muted:#b8c2d8;--line:#354362;--aqua:#85d9d2}
@@ -17,6 +17,23 @@ section{margin-top:42px;scroll-margin-top:90px}.section-title{text-align:center;
 .quizbox{max-width:760px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,32px)}.progress{height:7px;background:#303c59;border-radius:10px;overflow:hidden;margin:12px 0 25px}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}.question{font-size:1.35rem;color:var(--gold);margin:12px 0 18px}.answers{display:grid;gap:10px}.answer{background:#202d49;color:var(--cream);border:1px solid #405071;padding:13px 15px;border-radius:12px;text-align:left;cursor:pointer;font:inherit}.answer:hover,.answer.selected{border-color:var(--aqua);background:#263b53}.quiz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.secondary{background:transparent;color:var(--cream);border:1px solid var(--line);border-radius:24px;padding:10px 16px;cursor:pointer}.result{margin-top:20px;padding:20px;background:#202d49;border:1px solid var(--gold);border-radius:15px}.result h3{font-size:1.6rem;color:var(--gold);margin:0 0 8px}.small{font: .85rem Arial,sans-serif;color:var(--muted)}.bar{height:8px;background:#354362;border-radius:8px;margin:6px 0 12px;overflow:hidden}.bar span{display:block;height:100%;background:var(--aqua)}
 footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.notice{font: .85rem Arial,sans-serif;color:var(--muted);text-align:center;margin-top:14px}
 .atlas-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:18px;align-items:stretch}.map-shell{background:linear-gradient(145deg,#172943,#101a2d);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 15px 35px #0003}.atlas-map{display:block;width:100%;height:auto}.land{stroke:#f0d99c;stroke-width:2;cursor:pointer;transition:filter .2s,stroke-width .2s}.land:hover,.land:focus{filter:brightness(1.25);stroke:#fff4c6;stroke-width:4;outline:none}.map-label{font: bold 15px Georgia,serif;fill:#172033;pointer-events:none;text-anchor:middle}.map-small{font:12px Georgia,serif;fill:#f4eedf;text-anchor:middle;pointer-events:none}.map-ocean{fill:#193c59}.map-panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px}.map-panel h3{color:var(--gold);margin:0 0 8px;font-size:1.5rem}.map-panel p{color:var(--muted)}.atlas-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.atlas-buttons button{background:#202d49;color:var(--cream);border:1px solid #526184;border-radius:20px;padding:8px 12px;cursor:pointer;font:inherit}.atlas-buttons button:hover,.atlas-buttons button:focus{border-color:var(--aqua);color:var(--aqua)}.map-legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font: .8rem Arial,sans-serif;margin:12px 4px 0}.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.region-list{padding-left:20px;color:var(--muted)}.map-note{font: .8rem Arial,sans-serif;color:var(--muted);text-align:center;margin-top:12px}
+
+
+/* Crónicas de Dayiguo: libro, capítulos y novedades */
+.chronicle-hero{text-align:center;padding:34px 20px;margin-bottom:24px;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(145deg,#263858,#111b31)}
+.chronicle-hero h2{color:var(--gold);font-size:2.2rem;margin:8px 0}
+.chronicle-block{margin-top:28px}
+.chronicle-block h3{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
+.chapter-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:20px;margin:14px 0}
+.chapter-card h4{color:var(--gold);font-size:1.25rem;margin:0 0 8px}
+.chapter-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chapter-meta span{font: .78rem Arial,sans-serif;color:var(--aqua);border:1px solid #526184;border-radius:20px;padding:4px 9px}
+.spoiler-box{margin-top:14px;border:1px solid #78633d;border-radius:12px;background:#111a2d;padding:12px 15px}
+.spoiler-box summary{color:var(--gold);cursor:pointer;font-weight:bold}
+.spoiler-box p{color:var(--muted);margin:10px 0 2px}
+.update-entry{border-left:2px solid var(--gold);padding:4px 0 14px 16px;margin:14px 0}
+.update-entry h4{color:var(--gold);margin:0 0 4px}
+.update-entry p{color:var(--muted);margin:0}
 
 /* Academia Guerner */
 .academy-hero{text-align:center;padding:35px 20px;margin-bottom:25px;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(140deg,#293858,#151e35)}
@@ -82,7 +99,7 @@ header{background:rgba(7,12,26,.94);border-bottom:1px solid #6c5a36}
 </head>
 <body>
 <header><div class="nav"><div class="brand">✧ DAYIGUO ✧</div><nav class="navlinks" aria-label="Navegación">
-<button class="active" data-page="inicio">Inicio</button><button data-page="razas">Razas</button><button data-page="test">Test de raza</button><button data-page="perfil">Mi perfil</button><button data-page="continentes">Continentes</button><button data-page="atlas">Atlas</button><button data-page="awerbyt">Awerbyt</button><button data-page="archivo">Archivo</button>
+<button class="active" data-page="inicio">Inicio</button><button data-page="razas">Razas</button><button data-page="test">Test de raza</button><button data-page="perfil">Mi perfil</button><button data-page="continentes">Continentes</button><button data-page="atlas">Atlas</button><button data-page="awerbyt">Awerbyt</button><button data-page="cronicas">Crónicas</button><button data-page="archivo">Archivo</button>
 </nav></div></header>
 <main>
 <div id="inicio" class="page active">
@@ -111,9 +128,9 @@ header{background:rgba(7,12,26,.94);border-bottom:1px solid #6c5a36}
 
 <div id="perfil" class="page"><section class="profile-wrap">
 <div class="section-title"><h2>Tu expediente de Dayiguo</h2><p>Tu identidad, reunida en un solo lugar.</p></div>
-<p class="intro profile-intro">Completa el test de raza y el test de escuadrón para generar tu perfil. Se guardará en este navegador y podrás descargarlo cuando quieras.</p>
+<p class="intro profile-intro">Completa el test de raza y el test de escuadrón para generar tu perfil. Se guardará automáticamente en este navegador.</p><p id="storageStatus" class="notice" role="status">Comprobando el guardado de tu perfil…</p>
 <div id="profileContent"><div class="profile-empty"><div class="symbol">✧</div><h3>Tu expediente aún no está completo</h3><p class="intro">Primero descubre tu raza y clan. Después realiza el test de personalidad de la Academia Guerner.</p><div class="profile-actions"><button class="action" onclick="showPage('test')">Hacer test de raza</button><button class="secondary" onclick="showPage('academia');setTimeout(()=>document.getElementById('squad-personality-test').scrollIntoView({behavior:'smooth'}),150)">Hacer test de escuadrón</button></div><div class="profile-progress"><div><strong>1 · Identidad racial</strong><br>Raza y clan</div><div><strong>2 · Academia Guerner</strong><br>Escuadrón principal y afinidades</div></div></div></div>
-<div class="profile-actions" id="profileActions" style="display:none"><button class="action" onclick="downloadProfilePNG()">Descargar perfil como imagen</button><button class="secondary" onclick="printProfilePDF()">Guardar como PDF</button><button class="secondary" onclick="clearProfile()">Borrar perfil de este navegador</button></div>
+<div class="profile-actions" id="profileActions" style="display:none"><button class="action" onclick="downloadProfilePNG()">Descargar perfil como imagen</button><button class="secondary" onclick="printProfilePDF()">Guardar como PDF</button><button class="secondary" onclick="exportProfileBackup()">Guardar copia de seguridad</button><button class="secondary" onclick="document.getElementById('profileBackupInput').click()">Recuperar copia</button><input id="profileBackupInput" type="file" accept="application/json,.json" hidden onchange="importProfileBackup(event)"><button class="secondary" onclick="clearProfile()">Borrar perfil de este navegador</button></div>
 <p class="notice">El perfil se guarda únicamente en el navegador de este dispositivo. La descarga te permite conservar una copia aparte.</p>
 </section></div>
 
@@ -296,15 +313,63 @@ header{background:rgba(7,12,26,.94);border-bottom:1px solid #6c5a36}
 <article class="card"><h3>Tecnología</h3><p>Los cristales astrálicos almacenan luz y sonido. Hay sistemas de aclimatación para compartir espacios y bioconectores con fibras de raíz.</p></article>
 <article class="card"><h3>Días especiales</h3><p>Selfos: Día del Velo. Hidralis: Día de Rekuada. Astrálicos: Día Estrellado. Humanos: Ekelmat.</p></article>
 </div></section></div>
+
+<div id="cronicas" class="page">
+ <section>
+  <div class="chronicle-hero"><div class="ornament">✦ ❖ ✦</div><div class="eyebrow">El libro · Diario de escritura</div><h2>Crónicas de Dayiguo</h2><p class="intro">Sigue el desarrollo de la historia, descubre sus capítulos y consulta las novedades del libro.</p></div>
+  <div class="grid">
+   <article class="card"><div class="symbol">📖</div><h3>El libro</h3><p>Este espacio reunirá la presentación oficial, la sinopsis y la información general de la historia.</p><span class="tag">Información del libro</span></article>
+   <article class="card"><div class="symbol">✒</div><h3>Estado del proyecto</h3><p>Las novedades sobre la escritura y el avance del libro se publicarán aquí.</p><span class="tag">Diario de desarrollo</span></article>
+   <article class="card"><div class="symbol">✧</div><h3>Capítulos</h3><p>Cada capítulo tendrá un resumen público y otro completo, protegido para evitar spoilers accidentales.</p><span class="tag">Con protección de spoilers</span></article>
+  </div>
+ </section>
+ <section class="chronicle-block">
+  <div class="section-title"><h2>Resumen de la historia</h2><p>La presentación general del libro.</p></div>
+  <article class="card"><p>La sinopsis oficial se añadirá aquí cuando esté definida.</p></article>
+ </section>
+ <section class="chronicle-block">
+  <div class="section-title"><h2>Capítulos</h2><p>Consulta primero una introducción sin spoilers. Los detalles completos permanecerán ocultos hasta que decidas mostrarlos.</p></div>
+  <article class="chapter-card"><h4>Capítulos en preparación</h4><p>Este apartado está listo para incorporar los capítulos del libro. Todavía no se han añadido resúmenes para evitar publicar acontecimientos que no hayas confirmado.</p><div class="chapter-meta"><span>Resumen público</span><span>Resumen completo con spoilers</span><span>Personajes y lugares</span></div></article>
+ </section>
+ <section class="chronicle-block">
+  <div class="section-title"><h2>Actualizaciones del libro</h2><p>Novedades, cambios y avances del proyecto.</p></div>
+  <article class="card"><div class="update-entry"><h4>Espacio de novedades creado</h4><p>Se ha incorporado al Portal oficial de Dayiguo el apartado Crónicas, preparado para publicar futuras actualizaciones.</p></div><p class="notice">Las próximas entradas se añadirán cuando haya novedades confirmadas.</p></article>
+ </section>
+</div>
 </main>
 <footer>✦ Portal oficial de Dayiguo ✦<br><span>Un mundo imaginario compartido por sus cuatro razas.</span></footer>
 
 <script>
 
-const PROFILE_STORAGE_KEY='dayiguo_student_profile_v1';
+const PROFILE_STORAGE_KEY='dayiguo_student_profile_v2';
 let dayiguoProfile={race:null,squad:null,updatedAt:null};
-try{const saved=localStorage.getItem(PROFILE_STORAGE_KEY);if(saved)dayiguoProfile=Object.assign(dayiguoProfile,JSON.parse(saved));}catch(e){console.warn('No se pudo leer el perfil guardado.',e)}
-function persistProfile(){dayiguoProfile.updatedAt=new Date().toLocaleDateString('es-ES');try{localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(dayiguoProfile));}catch(e){console.warn('No se pudo guardar el perfil.',e)}renderProfile();}
+let profileStorageAvailable=false;
+function setStorageStatus(message,isError=false){const el=document.getElementById('storageStatus');if(el){el.textContent=message;el.style.color=isError?'#ffb5a8':'var(--muted)';}}
+function loadSavedProfile(){
+ try{
+  const testKey='dayiguo_storage_test';localStorage.setItem(testKey,'ok');localStorage.removeItem(testKey);
+  profileStorageAvailable=true;
+  let saved=localStorage.getItem(PROFILE_STORAGE_KEY);
+  if(!saved){const legacy=localStorage.getItem('dayiguo_student_profile_v1');if(legacy){saved=legacy;localStorage.setItem(PROFILE_STORAGE_KEY,legacy);}}
+  if(saved){const parsed=JSON.parse(saved);dayiguoProfile=Object.assign(dayiguoProfile,parsed);}
+  setStorageStatus(saved?'✓ Perfil recuperado de este navegador.':'✓ Guardado automático disponible en este navegador.');
+  if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(granted=>{if(granted)setStorageStatus('✓ Perfil guardado. El navegador ha concedido almacenamiento persistente.');}).catch(()=>{});}
+ }catch(e){profileStorageAvailable=false;setStorageStatus('⚠ Este navegador no permite guardar datos de forma permanente. Usa «Guardar copia de seguridad» cuando tengas tu perfil completo.',true);console.warn('No se pudo acceder al almacenamiento local.',e);}
+}
+function persistProfile(){
+ dayiguoProfile.updatedAt=new Date().toLocaleDateString('es-ES');
+ try{localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(dayiguoProfile));profileStorageAvailable=true;setStorageStatus('✓ Perfil guardado automáticamente en este navegador.');}
+ catch(e){profileStorageAvailable=false;setStorageStatus('⚠ No se pudo guardar automáticamente. Descarga una copia de seguridad para no perder el perfil.',true);console.warn('No se pudo guardar el perfil.',e);}
+ renderProfile();
+}
+function exportProfileBackup(){
+ const data=JSON.stringify({format:'dayiguo-profile',version:1,profile:dayiguoProfile},null,2);
+ const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='copia-de-seguridad-perfil-dayiguo.json';a.click();URL.revokeObjectURL(url);
+}
+function importProfileBackup(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const profile=data.profile||data;if(!profile||(!profile.race&&!profile.squad))throw new Error('Archivo sin perfil');dayiguoProfile=Object.assign({race:null,squad:null,updatedAt:null},profile);persistProfile();alert('¡Tu perfil de Dayiguo se ha recuperado!');}catch(e){alert('No se pudo recuperar el archivo. Comprueba que sea una copia de seguridad de Dayiguo.');}event.target.value='';};reader.readAsText(file);
+}
 function renderProfile(){
  const host=document.getElementById('profileContent');if(!host)return;
  const actions=document.getElementById('profileActions');
@@ -336,7 +401,7 @@ function downloadProfilePNG(){
  const a=document.createElement('a');a.download='Mi-perfil-Dayiguo.png';a.href=canvas.toDataURL('image/png');a.click();
 }
 function printProfilePDF(){if(!dayiguoProfile.race||!dayiguoProfile.squad)return;showPage('perfil');setTimeout(()=>window.print(),100)}
-function clearProfile(){if(!confirm('¿Quieres borrar el perfil guardado en este navegador?'))return;dayiguoProfile={race:null,squad:null,updatedAt:null};try{localStorage.removeItem(PROFILE_STORAGE_KEY)}catch(e){}renderProfile();}
+function clearProfile(){if(!confirm('¿Quieres borrar el perfil guardado en este navegador?'))return;dayiguoProfile={race:null,squad:null,updatedAt:null};try{localStorage.removeItem(PROFILE_STORAGE_KEY);setStorageStatus('Perfil borrado. El guardado automático sigue disponible.');}catch(e){setStorageStatus('No se pudo borrar el almacenamiento local.',true);}renderProfile();}
 
 const questions=[
 {q:"Llegas por primera vez a una ciudad desconocida de Dayiguo. ¿Qué haces?",a:[["Me pierdo entre sus bosques y paisajes naturales.","Selfos"],["Busco los lugares más altos para contemplarlo todo.","Astrálicos"],["Exploro sus canales, ríos o costas.","Hidralis"],["Conozco a sus habitantes y descubro cómo funciona la ciudad.","Humanos"]]},
@@ -576,6 +641,7 @@ function showAtlas(key){
   document.getElementById('atlas-details').innerHTML='<p><b>'+d.race+'</b></p>'+d.details;
 }
 function mapKey(event,key){if(event.key==='Enter'||event.key===' '){event.preventDefault();showAtlas(key)}}
+loadSavedProfile();
 renderQuestion();
 renderProfile();
 </script>
